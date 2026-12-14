@@ -15,6 +15,16 @@ These two self-contained preprints study four-dimensional, asymptotically flat b
 
 **II. Exterior classification.** Theorem 1.2 classifies the domain of outer communications of a sufficiently distant timelike tail of a chosen end. Under the hypotheses in Section 1, a single inner end of the stationary orbit space gives a Kerr–Newman exterior, including the extremal case. Several inner ends give a Majumdar–Papapetrou exterior up to a common electromagnetic duality rotation. Section 18 explains how the number of inner ends can differ from the number of connected components of the future horizon.
 
+## Relation between the papers
+
+Paper I gives a shorter proof of uniqueness by exploiting the geometry of the bifurcation sphere and the given maximal hypersurface. An auxiliary Maxwell field turns the mass into a limiting electric flux. An area comparison at the sphere and a weighted Bochner identity on the limiting hypersurface yield rigidity.
+
+Paper II assumes neither a bifurcation surface nor a maximal slice. It derives the horizon geometry from the causal boundary and allows degenerate horizons and multiple inner ends. With several inner ends, the flux at infinity controls only the sum of the periods of a closed two-form. The proof encodes these periods in the curvature of a horizontal distribution and uses a spinorial argument to show that each period vanishes.
+
+## Related work
+
+[Stability of subextremal Kerr–Newman black holes](https://github.com/LeoLam233/kerr-newman-stability) studies physical modes, linear stability and nonlinear exterior stability under perturbations of strictly subextremal Kerr–Newman solutions.
+
 ## Generative AI use
 
 OpenAI’s GPT-6.3 Astra generated the mathematical content and exposition of both papers.
