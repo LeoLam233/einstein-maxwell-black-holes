@@ -1,0 +1,162 @@
+name: Paper II · Lean and manuscript
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paper:
+    name: Rebuild and compare the 76-page PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the frozen source and the manuscript
+        run: bash .github/scripts/inputs.sh
+      - name: Run four TeX passes and compare the PDF byte for byte
+        run: bash .github/scripts/paper.sh
+      - name: Save TeX logs and checksums
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paper-records
+          path: |
+            _ci/paper/*.log
+            _ci/paper/*.sha256
+          if-no-files-found: warn
+          retention-days: 14
+
+  deps:
+    name: Prepare Lean 4.34.1 and nine pinned dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: deps
+
+  build1:
+    name: Build 1 of 4 · 4,350 modules
+    needs: deps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: build-1
+
+  build2:
+    name: Build 2 of 4 · 3,050 modules
+    needs: build1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: build-2
+          build: build-1
+
+  build3:
+    name: Build 3 of 4 · 3,000 modules
+    needs: build2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: build-3
+          build: build-2
+
+  build4:
+    name: Build 4 of 4 · 1,864 modules and all receipts
+    needs: build3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: build-4
+          build: build-3
+
+  kernel:
+    name: Fresh kernel replay and project-wide axiom audit
+    needs: build4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: kernel
+          build: build-4
+
+  official:
+    name: Strict replay, 15 additional modules and kernel controls
+    needs: kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: official
+          build: build-4
+          extra: kernel
+          publish: evidence-official
+
+  independent:
+    name: lean4lean · ${{ matrix.part }}
+    needs: official
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [full, strict, extended]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: ${{ matrix.part }}
+          build: build-4
+          extra: evidence-official
+          publish: evidence-${{ matrix.part }}
+
+  report:
+    name: Reconcile both kernels and publish records
+    needs: [paper, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/c30r
+        with:
+          stage: report
+          publish: verified-records

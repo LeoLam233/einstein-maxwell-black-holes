@@ -1,0 +1,6 @@
+/02-exterior-classification/*.pdf binary
+/02-exterior-classification/*.tex text eol=lf
+/02-exterior-classification/SHA256SUMS text eol=lf
+/02-exterior-classification/lean/*.tar.gz binary
+/02-exterior-classification/lean/**/*.lean text eol=lf
+/.github/** text eol=lf
