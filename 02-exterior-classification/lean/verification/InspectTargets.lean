@@ -1,0 +1,52 @@
+import C30RPublishedAndActualSectionEndAcceptance
+
+/- Explicit statements and proof applications, as elaborated in the clean project. -/
+open EMClassification
+#print ClassificationInput
+#print PhysicalEquations
+#print StationaryFlow
+#print OriginalCut
+#print DInfinity
+#print GlobalHyperbolicityOn
+#print AFFalloff
+#print DerivativeFalloff
+#print OriginalAsymptoticEnd
+#print TopologicalEnd
+#print OrbitSpace
+#print IsDistinguishedOrbitEnd
+#print InnerEnds
+#print OriginalCutEnds.ClosedCut
+#print OriginalCutEnds.represents
+#print OriginalCutEnds.allDirectionsListed
+#print endTail
+#print ClassificationInput.OriginalMarkedCofinalCore
+#print ClassificationInput.HasOneOriginalClosedPhysicalAFDecomposition
+#print OriginalCutEnds.closed_iff_all_directions
+#print OriginalCutEnds.hypothesis_iii_iff_cofinal_core
+#print OriginalCutEnds.closed_of_hypothesis_iii
+#print AmbientRealization.hasAllOriginalCutEnds
+#print AmbientRealization.hasLiteralC30ROriginalCompactCut
+#print AmbientRealization.all_original_ends_iff_compact_cut
+#print AmbientRealization
+#print AmbientRealization.hasInnerEndCount
+#print AmbientRealization.readsKN
+#print AmbientRealization.readsMP
+#print KNParameters
+#print MPCenters
+#print NormalizesAtEnd
+#print ReadsRestMassAt
+#print OriginalCharges
+#print ChargesFrom
+#print MPPhysicalCenterCharges
+#print MatchesElectricKNAt
+#print MatchesMPInAt
+#print ExteriorClassificationConclusion
+#print LiteralC30ROriginalForwardCutStatement
+#print LiteralC30ROriginalReverseCutStatement
+#print LiteralC30RPublishedClassificationWithOriginalCuts
+#print c30r_exterior_classification
+#print Tod4.c30r_end_estimates_from_hypothesis_iii
+#check Tod4.c30rTod6_the_original_closed_AF_exterior_itself_pays_all_the_inner_and_outer_estimates_of_its_one_uncut_horizontal_section_on_the_same_actual_marked_roster
+#print axioms OriginalCutEnds.hypothesis_iii_iff_cofinal_core
+#print axioms c30r_exterior_classification
+#print axioms Tod4.c30r_end_estimates_from_hypothesis_iii

@@ -1,0 +1,79 @@
+import C30RSeatEndsTheSameClosedParameterFamilyOfActualPositiveWedgeBoostsPaysOneAllOrderQuadraticAndLinearCoframeBudgetOnEachCompactMaterialCorner
+import C30RSeatEndsTheSameCanonicalErnstMetricAndBothOfItsStationaryCovectorSlotsArePreservedByEveryOriginalFlowTimeOnTheActualExteriorBeforeAnyEndOrClockIsChosen
+import Mathlib.Topology.MetricSpace.Thickening
+namespace EMClassification.C30RSeatEnds
+open Set Filter Function Topology ClassificationInput Tod4 WedgeEdge Tod3.RestHarmonic
+open TopologicalSpace Metric Tod3.ChartCovariance Tod3.StationaryTransform Tod3.StationaryRicci
+open scoped Topology Manifold ContDiff
+noncomputable section
+set_option autoImplicit false
+local notation "E" => SpaceTimeModel
+local notation "Ω" => (ℝ×ℝ)
+variable {M S C:Type*}[TopologicalSpace M][ChartedSpace E M][TopologicalSpace S][ChartedSpace SpaceModel S]
+ [IsManifold STModel ∞ M][IsManifold CutModel ∞ S][TopologicalSpace C]
+
+
+private theorem sharpBoostAxes (a:ℝ)(j:Ix4):gncActualFourQuadrantBoostCL a (eAxis j)=actualFaceBoostScalar a j • eAxis j:=by
+ have h:=gnc_actual_four_quadrant_boost_true_derivative_normal_eigenvalues a 0
+ rw [(gnc_actual_four_quadrant_boost_has_true_fderiv a 0).fderiv] at h
+ fin_cases j
+ · simpa [actualFaceBoostScalar,actualFaceBoostExponent] using h.1
+ · simpa [actualFaceBoostScalar,actualFaceBoostExponent] using h.2.1
+ · simpa [actualFaceBoostScalar,actualFaceBoostExponent] using h.2.2.1
+ · simpa [actualFaceBoostScalar,actualFaceBoostExponent] using h.2.2.2
+
+/-- No artificial opposite wedge is used when differentiating the original
+stationary field: this equality is derived solely where the points live
+in the actual open exterior. -/
+theorem every_fixed_original_sharp_parameter_has_the_true_positive_wedge_boost_germ_at_every_point_of_the_axis_of_this_same_signed_room
+ (H:ClassificationInput (M:=M) (S:=S))(Qe:ActualNormalizedErnstPotentials H)
+ (X:E→M)(T a:ℝ)(gt:1<a)(O:Opens E)
+ (regular:∀z∈O,0<z 0→0<z 1→ContMDiffAt STModel STModel ∞ X z ∧ X z∈H.outside)
+ (ret:∀z∈O,0<z 0→0<z 1→X (gncActualFourQuadrantBoost a z)=H.flow.eval T (X z))
+ (g:ℝ→Cov2)
+ (physical:∀s∈Icc (0:ℝ) 1,∀x∈O,0<x 0→0<x 1→g s x=restMassActualNativeSpacetimeTensorPull X (c30rGlobalSharpTensor Qe s) x):
+ ∀s∈Icc (0:ℝ) 1,∀y∈O,y 0=0→y 1=0→∀k l:Ix4,∀ᶠ z in 𝓝 y,0<z 0→0<z 1→
+    g s z k l=actualFaceBoostScalar a k*actualFaceBoostScalar a l*g s (gncActualFourQuadrantBoostCL a z) k l:=by
+ let K:Set E:={y:E|y∈O ∧ y 0=0 ∧ y 1=0}
+ have sub:K⊆O:=fun _ h=>h.1
+ have axis:∀y∈K,y 0=0 ∧ y 1=0:=fun _ h=>h.2
+ let B:=gncActualFourQuadrantBoostCL a
+ have coords(z:E):B z 0=a*z 0 ∧ B z 1=z 1/a ∧ B z 2=z 2 ∧ B z 3=z 3:=by
+   rw [show B z=gncActualFourQuadrantBoost a z from gnc_actual_four_quadrant_boost_is_same_linear_map a z]
+   exact gnc_actual_four_quadrant_boost_reads_all_coordinates a z
+ have ap:0<a:=lt_trans zero_lt_one gt
+ let V:Set E:=(O:Set E)∩B ⁻¹'(O:Set E)
+ have vo:IsOpen V:=O.isOpen.inter (O.isOpen.preimage B.continuous)
+ have ax(y:E)(hy:y∈K):0≤y 0 ∧ 0≤y 1 ∧ B y=y:=by
+   obtain ⟨a0,a1⟩:=axis y hy
+   exact ⟨ge_of_eq a0,ge_of_eq a1,(gnc_actual_four_quadrant_boost_is_same_linear_map a y).trans (gnc_actual_four_quadrant_boost_fixes_whole_label_axis a y a0 a1)⟩
+ have vk:K⊆V:=by
+   intro y ky
+   have fix:=(ax y ky).2.2
+   exact ⟨sub ky,show B y∈O by rw [fix];exact sub ky⟩
+ let Vpos:=V∩{z:E|0<z 0 ∧ 0<z 1}
+ have po:IsOpen Vpos:=vo.inter ((isOpen_lt continuous_const (axisRead 0).continuous).inter (isOpen_lt continuous_const (axisRead 1).continuous))
+ have step(z:E)(hz:z∈Vpos):X (B z)=H.flow.eval T (X z):=by
+   rw [show B z=gncActualFourQuadrantBoost a z from gnc_actual_four_quadrant_boost_is_same_linear_map a z]
+   exact ret z hz.1.1 hz.2.1 hz.2.2
+ have inv(s:ℝ)(st:s∈Icc (0:ℝ) 1)(y:E)(hy:y∈K)(k l:Ix4):∀ᶠ z in 𝓝 y,0<z 0→0<z 1→
+    g s z k l=actualFaceBoostScalar a k*actualFaceBoostScalar a l*g s (B z) k l:=by
+   filter_upwards [vo.mem_nhds (vk hy)] with z hz
+   intro z0 z1
+   have h:z∈Vpos:=⟨hz,z0,z1⟩
+   have eq:(X∘B)=ᶠ[𝓝 z](H.flow.eval T)∘X:=(po.eventually_mem h).mono (fun w hw=>step w hw)
+   obtain ⟨c0,c1,_,_⟩:=coords z
+   have b0:0<B z 0:=by rw [c0];exact mul_pos ap z0
+   have b1:0<B z 1:=by rw [c1];exact div_pos z1 ap
+   have start:=regular z hz.1 z0 z1
+   have finish:=regular (B z) hz.2 b0 b1
+   have tr:=the_positive_half_of_the_same_signed_deformed_material_tensor_is_equivariant_under_its_actual_original_stationary_germ_on_every_tangent_pair Qe s T X B z finish.1 start.1 B.contDiff.contDiffAt start.2 eq (eAxis k) (eAxis l)
+   rw [B.fderiv,sharpBoostAxes,sharpBoostAxes] at tr
+   simp only [map_smul,_root_.smul_apply,smul_eq_mul,chartB_axes] at tr
+   rw [physical s st z hz.1 z0 z1,physical s st (B z) hz.2 b0 b1]
+   rw [←tr];ring
+ intro s hs y hy y0 y1 k l
+ exact inv s hs y ⟨hy,y0,y1⟩ k l
+end
+end EMClassification.C30RSeatEnds
+#print axioms EMClassification.C30RSeatEnds.every_fixed_original_sharp_parameter_has_the_true_positive_wedge_boost_germ_at_every_point_of_the_axis_of_this_same_signed_room

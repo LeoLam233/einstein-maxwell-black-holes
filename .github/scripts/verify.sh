@@ -3,11 +3,13 @@
 set -euo pipefail
 stage=$1
 scripts="$PWD/.github/scripts"
-base="$PWD/_ci"
+root="$PWD"
+base="$root/_ci"
 work="$base/run"
 rec="$work/records"
 tables="$work/tables"
-project="$base/exterior-classification-lean"
+project_dir=02-exterior-classification/lean
+project="$root/$project_dir"
 target=C30RPublishedAndActualSectionEndAcceptance
 export PATH="$base/lean-4.34.1-linux/bin:$PATH"
 export LEAN_PATH='' LEAN_SRC_PATH='' LAKE_ARTIFACT_CACHE='' LEAN_NUM_THREADS=4
@@ -17,10 +19,19 @@ unset LEAN_SYSROOT LEAN_INSTALL_DIR LEAN_OVERRIDE_LEAN_GITHASH
 mkdir -p "$base/out" "$rec/controls" "$rec/independent" "$tables"
 cd "$project"
 
+# Only the dependency and build checkpoints span both the checkout and _ci/.
+# Verification evidence keeps its original run/records layout.
+checkpoint_root() {
+    case "$1" in
+        deps|build-[1-4]) printf '%s\n' "$root" ;;
+        *) printf '%s\n' "$base" ;;
+    esac
+}
+
 pack() {
     local label=$1
     shift
-    (cd "$base" && tar -I 'zstd -3 -T2' -cf "out/$label.tar.zst" "$@")
+    tar -I 'zstd -3 -T2' -cf "$base/out/$label.tar.zst" -C "$(checkpoint_root "$label")" "$@"
     (cd "$base/out" && sha256sum "$label.tar.zst" | tee "$label.sha256")
 }
 
@@ -29,7 +40,7 @@ restore() {
     (
         cd "$base/in"
         sha256sum --strict -c "$label.sha256"
-        tar --zstd -xf "$label.tar.zst" -C "$base"
+        tar --zstd -xf "$label.tar.zst" -C "$(checkpoint_root "$label")"
         unlink "$label.tar.zst"
     )
 }
@@ -62,7 +73,7 @@ prepare() {
     lake --no-cache --no-ansi build "${goals[@]}"
     python3 verification/inputs.py --externals
     test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
-    pack deps lean-4.34.1-linux exterior-classification-lean/.lake/packages
+    pack deps _ci/lean-4.34.1-linux "$project_dir/.lake/packages"
 }
 
 start_build() {
@@ -97,7 +108,7 @@ batch() {
         python3 verification/inputs.py --objects
         echo 'build exit 0' >> "$rec/run.log"
     fi
-    pack "build-$n" exterior-classification-lean/.lake/build run/records
+    pack "build-$n" "$project_dir/.lake/build" _ci/run/records
 }
 
 kernel() {

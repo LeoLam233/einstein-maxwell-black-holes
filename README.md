@@ -24,9 +24,9 @@ With several inner ends, the flux at infinity controls only the sum of the perio
 
 ## Lean 4 formalization of Paper II
 
-[Proof guide](02-exterior-classification/lean/PAPER.md) · [Equation index](02-exterior-classification/lean/EQUATIONS.md) · [Lean declarations](02-exterior-classification/lean/DECLARATIONS.md) · [Source archive](02-exterior-classification/lean/exterior-classification-lean.tar.gz) · [Verification](02-exterior-classification/lean/README.md#local-verification)
+[Proof guide](02-exterior-classification/lean/PAPER.md) · [Equation index](02-exterior-classification/lean/EQUATIONS.md) · [Lean declarations](02-exterior-classification/lean/DECLARATIONS.md) · [Lean source](02-exterior-classification/lean/src/) · [Download](https://github.com/LeoLam233/einstein-maxwell-black-holes/releases/download/exterior-classification-lean-v1.0.0/exterior-classification-lean.tar.gz) · [Verification](02-exterior-classification/lean/README.md#local-verification)
 
-The [classification theorem](02-exterior-classification/lean/preview/proof/C30RPaperClassification.lean#L34) proves both the forward direction and realization of every model. A [second theorem](02-exterior-classification/lean/preview/proof/C30RPaperEndEstimates.lean#L21) gives the end estimates of Section 13. The [charge calculation](02-exterior-classification/lean/PAPER.md#corollary-13) separates the cases of Corollary 1.3 and gives different center counts at fixed mass.
+The [classification theorem](02-exterior-classification/lean/src/Main/C30RPaperClassification.lean#L34) proves both the forward direction and realization of every model. A [second theorem](02-exterior-classification/lean/src/Main/C30RPaperEndEstimates.lean#L21) gives the end estimates of Section 13. The [charge calculation](02-exterior-classification/lean/PAPER.md#corollary-13) separates the cases of Corollary 1.3 and gives different center counts at fixed mass.
 
 The [section guide](02-exterior-classification/lean/PAPER.md#further-results) distinguishes the local results verified in Sections 18–19 from the global constructions in the manuscript.
 

@@ -1,0 +1,20 @@
+import TOD2_FORWARD_KN_ACTUAL_POSITIVE_RESCALE_OF_THE_ORIGINAL_KILLING_CLOCK_PRESERVES_THE_ENTIRE_CLASSIFICATION_INPUT_ITS_EXACT_DOMAIN_AND_EVERY_ORIGINAL_END_WITHOUT_CHANGING_THE_METRIC_OR_FIELD_M84
+import TOD2_FORWARD_KN_ACTUAL_THE_PHYSICAL_HODGE_AND_THE_EXTERIOR_DERIVATIVE_OF_THE_GENUINE_KILLING_COVECTOR_HAVE_EXACT_LINEAR_CLOCK_WEIGHTS_IN_THE_ORIGINAL_ORIENTATION_M83
+import integration_tod3.StationaryActualBoxKilling
+namespace EMClassification.Tod3.Recovery
+open Set Filter Function Tod4 StationaryTransform StationaryRotation ChartCovariance
+open scoped Topology Manifold ContDiff
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+variable {M S:Type*} [TopologicalSpace M] [ChartedSpace SpaceTimeModel M] [TopologicalSpace S] [ChartedSpace SpaceModel S]
+  [IsManifold STModel ∞ M] [IsManifold CutModel ∞ S]
+local notation "E" => SpaceTimeModel
+
+theorem kn_actual_the_exterior_derivative_of_the_genuine_Killing_covector_scales_by_the_original_positive_ADM_clock_on_the_whole_spacetime_without_using_an_outside_only_coordinate_or_a_boundary_clock (H:ClassificationInput (M:=M) (S:=S)) (α:ℝ) (ap:0<α) (p:M):
+    actualOriginalKillingTensor (knActualInputAtPositiveMarkedStationaryClock H α ap) p=
+      α • actualOriginalKillingTensor H p:=by
+  exact kn_actual_retiming_the_true_stationary_field_retains_the_exact_linear_factor_in_the_genuine_spacetime_exterior_of_its_metric_covector H α p
+end
+end EMClassification.Tod3.Recovery
+#print axioms EMClassification.Tod3.Recovery.kn_actual_the_exterior_derivative_of_the_genuine_Killing_covector_scales_by_the_original_positive_ADM_clock_on_the_whole_spacetime_without_using_an_outside_only_coordinate_or_a_boundary_clock

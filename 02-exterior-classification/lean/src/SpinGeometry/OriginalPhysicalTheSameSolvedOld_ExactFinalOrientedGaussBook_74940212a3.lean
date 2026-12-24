@@ -1,0 +1,164 @@
+import C30RSeatSpin.OriginalPhysicalTheSameTrueOldLapseTraceAndFinalMaximalGraphProduceTheOriginalOrientedGaussBookWithoutAnyInnerCutoffEnergyR2
+
+/-! The old Jacobi book is kept in its actual wider Cartesian chart.
+The final Gauss book may use the literal narrower harmonic chart at
+one marked end point. It uses the already paid mass, old observer and
+world-function gap, and constructs the same physical Gauss and Maxwell
+rows directly from the one actual zero-parameter graph. -/
+
+namespace EMClassification.Tod4
+open Set Filter Function Matrix Tod3.RestHarmonic Tod3.ChartCovariance Tod3.Recovery
+  Tod3.StationaryTransform Tod3.StationaryRicci Tod3.PairedGeometry Tod3.SpinEnd Tod3.SpinClifford
+open EMClassification.PairedFlux EMClassification.Tod3.C30RSeatFlux
+open C30RSeatEnds EMClassification.Tod3.SpinObstruction.C30RSeatSpin
+open scoped Topology ContDiff Manifold Matrix BigOperators
+noncomputable section
+set_option autoImplicit false
+
+variable {M S : Type*} [TopologicalSpace M] [ChartedSpace SpaceTimeModel M]
+  [TopologicalSpace S] [ChartedSpace SpaceModel S] [IsManifold STModel ∞ M]
+  [IsManifold CutModel ∞ S] [T2Space M] [SecondCountableTopology M]
+  [MeasurableSpace M] [BorelSpace M] {H : ClassificationInput (M:=M) (S:=S)} {τ : ℝ}
+
+theorem the_already_solved_old_graph_and_the_same_final_horizontal_graph_pay_the_original_Gauss_book_in_the_actual_narrow_harmonic_room_without_rebuilding_the_old_atlas
+    (D : RestActualOriginalPhysicalEndReceipt H τ) (Q : ActualNormalizedErnstPotentials H)
+    (a1 : D.a=1) (ea : D.electric=Q.a) (eb : D.magnetic=Q.b) (eps : D.twist=Q.ψ)
+    {uₒ u : C30RBase H→ℝ}
+    {e : OpenPartialHomeomorph (C30RBase H) SpaceModel}
+    (Ka : RestMassActualOneGraphNativeADMBook H τ D uₒ e) (tag : Ka.hasNativeWindows)
+    (mp : 0<D.sameADMMass)
+    (subunit : ∀q,0<Ka.N q ∧ Ka.N q<1)
+    (gap : ∀ x∈H.outside,c30rOriginalF H x<1)
+    (o : C30RBase H) (k₀ : OpenPartialHomeomorph (C30RBase H) SpaceModel)
+    (oK : o∈k₀.source) :
+    letI := H.actualOrbitChartedSpace
+    letI := H.actualOrbitIsManifold
+    ContMDiffOn CutModel NativeSpaceModel ∞ k₀ k₀.source →
+    ContMDiffOn NativeSpaceModel CutModel ∞ k₀.symm k₀.target →
+    let charts : C30RBase H→OpenPartialHomeomorph (C30RBase H) SpaceModel := fun q=>
+      @ite _ (q=o) (Classical.propDecidable _) k₀ (Ka.atlas.chart q)
+    let σo : C30RBase H→H.actualOutsideOpen := fun q=>D.product (uₒ q,q)
+    let σ : C30RBase H→H.actualOutsideOpen := fun q=>D.product (u q,q)
+    let κ : C30RBase H→M := fun q=>(σ q).val
+    let met := knActualPhysicalTransformedOriginalMetricOnTheWholeDOC H D σ
+    let ν := c30rTod5SamePhysicalCanonicalFinalNormal D Q u
+    let V := knActualDiracSecondPotentialOnTheGenuineSection H D σ
+    let po := fun q=> -(V q).re
+    let N := fun q=> -met (κ q) (ν q) (D.a⁻¹ • H.T (κ q))
+    let r := max D.cutRadius 0+1
+    let far := D.A.toPhysicalChart
+    let qE := restActualPhysicalOrientedFarSphericalAverage (far.twoForm true) τ far.orientation r
+    let qM := restActualPhysicalOrientedFarSphericalAverage (far.twoForm false) τ far.orientation r
+    let C₀ := ((qE:ℂ)-Complex.I*(qM:ℂ))/(D.sameADMMass:ℂ)
+    ContMDiff CutModel RModel ∞ uₒ →
+    (∀q,c30rTod5CofinalNativeMaximalAt D Q 1 q (c30rNativeHeight H uₒ q)) →
+    ContMDiff CutModel RModel ∞ u →
+    (∀q,c30rZeroPhysicalGraphLaw D Q q (c30rNativeHeight H u q)) →
+    ∃ θ : ℝ,Complex.mk (Real.cos θ) (Real.sin θ)=restActualChargeNormalizingPhase C₀ ∧
+      qE=D.sameADMMass*Real.sqrt (Complex.normSq C₀)*Real.cos θ ∧
+      qM=D.sameADMMass*Real.sqrt (Complex.normSq C₀)*Real.sin θ ∧
+    let R:=knActualGlobalOriginalHorizontalCurvatureAndPairedElectricAt H D σ θ
+    let Ω:MetricField M:=fun z=>(R z).1
+    let B:MetricField M:=fun z=>(R z).2
+    let b:((z:M)→TVec z→L[ℝ]ℝ):=fun z=>met z (D.a⁻¹ • H.T z)
+    ∃ (C:ActualSpatialMetricAtlas (OrbitSpace H.flow H.outside)) (P:RestActualNativeSection C H.outside)
+      (E₀ Z:RestActualSpatialDivergenceField C)
+      (G:ActualUnreflectedPhysicalPairedGeometry (fun q=>(4/5:ℝ)*(N q/(po q+2))) (fun q=>actualNativeFullScalarCurvature (C.metric q) (C.chart q q)) E₀ Z)
+      (K:OrbitSpace H.flow H.outside→M3),
+      KnActualEveryNativeOrbitChartIsPositiveForTheOriginalPhysicalHodgeAtItsOwnMarkedEvent H D σ C ∧ P.lift=κ ∧ (∀q,C.chart q=charts q ∨ C.chart q=knActualReflectedPhysicalOrbitChart (charts q)) ∧
+      (∀q v,C.metric q v=knActualOriginalSectionIntrinsicMetric C κ met q v) ∧
+      (∀q y i,E₀.vector q y i=restMassActualNativeSectionPointSign H D.orientation (κ∘(C.chart q).symm) y*
+        restActualSpatialCyclicDensity (P.nativeForm B q y) i/actualHorizontalChartDensity (C.metric q) y) ∧
+      Z.vector=knActualPhysicalRaisedSectionCurvatureOnShift P Ω b ∧
+      (∀q,(G.S q).p=po q ∧ (G.S q).n=N q ∧ G.sigma q=1) ∧
+      (∀q i j,K q i j=K q j i) ∧ (∀q,(∑i:Ix3,K q i i)=0) ∧
+      (∀q,matrixSq (K q)=(G.S q).K₂) ∧
+      (∀q,KnActualTheChosenDiracSlotHasItsGenuineOriginalSourceAt H D σ C θ q (G.S q) (K q) (G.fE q) (G.X q) (G.db q) (G.b q)) ∧
+      (∀q,ActualRegisteredValuesAndFourRowsInTheSameChamber H D σ C θ q (G.S q) (K q) (G.fE q) (G.X q) (G.db q) (G.b q)) ∧
+      (∀q y,y∈(C.chart q).target→(∀i j,C.metric q y i j=C.metric q y j i) ∧
+        ∀v:Tangent,v≠0→0<spinPhysicalQuadratic (C.metric q y) v) ∧
+      (∀q,let e:=C.chart q
+        let h:=C.metric q
+        let y:=e q
+        let S:=G.S q
+        let X:=G.X q
+        let E₁:=G.fE q
+        let β:=G.b q
+        ContDiffAt ℝ ∞ (po∘e.symm) y ∧ ContDiffAt ℝ ∞ (N∘e.symm) y ∧
+          actualNativeFrameD h (po∘e.symm) y=S.n • E₁-cross3 X S.magnetic ∧
+          actualNativeFrameD h (N∘e.symm) y=S.p • E₁-matrixAt (K q) X-β • S.magnetic-pRaw S.a S.j S.E₁ S.B₁-(S.n/2) • cross3 X S.c
+      ) ∧ Continuous (fun q=>defectQuadratic (G.S q)) ∧ Continuous (fun q=>commonDefectWeight (G.S q)) ∧
+      (∀q,0<(G.S q).n) ∧
+      (∀q,ContMDiffOn CutModel NativeSpaceModel ∞ (C.chart q) (C.chart q).source ∧
+        ContMDiffOn NativeSpaceModel CutModel ∞ (C.chart q).symm (C.chart q).target) ∧
+      ∃ J : ActualHorizontalPairedFirstGeometry G, J.K=K ∧
+        ∃ o : RestActualSpatialClosedOrientedTwo C,
+          (∀q y,o.sign q y=restMassActualNativeSectionPointSign H D.orientation (P.lift∘(C.chart q).symm) y) ∧
+          (∀q y,y∈(C.chart q).target → o.sign q y*o.sign q y=1) ∧
+          (∀q,o.sign q (C.chart q q)=G.sigma q) := by
+  letI := H.actualOrbitChartedSpace
+  letI := H.actualOrbitIsManifold
+
+  classical
+  intro oF oI charts σo σ κ met ν V po N r far qE qM C₀ uoc oldlaw uc law
+  have marked : charts o=k₀ := if_pos rfl
+  have other (q:C30RBase H) (h:q≠o) : charts q=Ka.atlas.chart q := if_neg h
+  have mem (q:C30RBase H) : q∈(charts q).source := by
+    by_cases h:q=o
+    · subst q
+      rw [marked]
+      exact oK
+    · rw [other q h]
+      exact Ka.atlas.memSource q
+  have cc (q:C30RBase H) : ContMDiffOn CutModel NativeSpaceModel ∞ (charts q) (charts q).source := by
+    by_cases h:q=o
+    · subst q
+      rw [marked]
+      exact oF
+    · rw [other q h]
+      exact Ka.smoothCharts.1 q
+  have ci (q:C30RBase H) : ContMDiffOn NativeSpaceModel CutModel ∞ (charts q).symm (charts q).target := by
+    by_cases h:q=o
+    · subst q
+      rw [marked]
+      exact oI
+    · rw [other q h]
+      exact Ka.smoothCharts.2 q
+  obtain ⟨n,nun,nlap,_⟩ :=
+    kn_actual_the_registered_original_maximal_graphs_own_foliation_gives_a_physical_unit_normal_with_its_true_measured_Killing_lapse_and_annihilates_all_three_actual_spatial_columns_on_the_same_uncut_section
+      H D Ka tag uoc
+  have os (q:C30RBase H) : H.actualOrbitProjection (σo q)=q:=D.orbit _ _
+  have so : ContMDiff CutModel STModel ∞ σo:=D.productSmooth.comp (uoc.prodMk contMDiff_id)
+  have la (q : C30RBase H) : -(H.g (σo q).val (D.a⁻¹ • H.T (σo q).val) (n q))∈Ioo (0:ℝ) 1 := by
+    rw [nlap q]
+    exact subunit q
+  have f0 (x : M) (hx : x∈H.outside) : c30rOriginalF H x<1 := gap x hx
+  have sc : D.cutRadius<r:=(le_max_left ..).trans_lt (lt_add_one _)
+  have sp : 0<r:=(le_max_right ..).trans_lt (lt_add_one _)
+  obtain ⟨θ,co,si,qea,qma,_⟩ :=
+    kn_actual_a_single_original_H_controls_its_physical_infinity_signed_dyonic_charges_and_the_constant_electromagnetic_potential_ratio
+      H τ D mp r sc sp
+  have phase : Complex.mk (Real.cos θ) (Real.sin θ)=restActualChargeNormalizingPhase C₀ :=
+    Complex.ext co si
+  have oldPos := c30rTod5_the_actual_original_old_cofinal_maximal_germs_make_their_same_uncut_graph_spacelike_in_the_real_native_ADM_section
+    D Q uₒ uoc oldlaw
+  obtain ⟨ss,hs,un,ort,pos,cap⟩ :=
+    c30rTod5_the_same_original_rank_normal_is_the_actual_positive_contact_normal_and_pays_the_M177_spacelike_Gram
+      D Q a1 ea eb eps u f0 uc law
+  have ma (q : C30RBase H) :
+      let p := κ q
+      let ch := extChartAt STModel p
+      actualGraphImmersionMaximalGauge (coordTensor met p) (ch ∘ (κ ∘ (charts q).symm))
+        (fun y=>chartForward p (κ ((charts q).symm y)) (ν ((charts q).symm y))) ((charts q) q)=0 :=
+    (c30rTod5_the_actual_zero_parameter_graph_and_its_own_contact_normal_already_pay_the_exact_M177_maximality_premise_in_every_genuine_orbit_room
+      D Q a1 ea eb eps u f0 uc law q (charts q) (mem q) (cc q) (ci q)).2
+  refine ⟨θ,phase,qea,qma,?_⟩
+  exact the_same_two_actual_original_slices_supply_the_one_komar_oriented_Gauss_book_its_Killing_first_geometry_and_all_four_original_harmonic_Maxwell_rows_together
+    H D σo σ os hs n nun la ν charts mem θ un ort (fun q=>(cap q).2) ma so ss cc ci oldPos pos
+
+#print axioms the_already_solved_old_graph_and_the_same_final_horizontal_graph_pay_the_original_Gauss_book_in_the_actual_narrow_harmonic_room_without_rebuilding_the_old_atlas
+end
+end EMClassification.Tod4
+
+
+

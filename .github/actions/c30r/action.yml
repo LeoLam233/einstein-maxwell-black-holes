@@ -16,7 +16,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Check source digests and compare published files
+    - name: Check the tracked sources and prepare Lean module paths
       shell: bash
       run: bash .github/scripts/inputs.sh
     - name: Reserve space for the proof and kernel working sets

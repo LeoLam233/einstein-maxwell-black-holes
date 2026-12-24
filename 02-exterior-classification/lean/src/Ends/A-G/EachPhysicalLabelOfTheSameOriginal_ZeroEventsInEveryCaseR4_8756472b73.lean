@@ -1,0 +1,81 @@
+import C30RSeatEndsTheSamePeriodOfTheOriginalMeasuredMarkedEdgeIsTheActualReturnOfEveryWhollyAttainedCountingReferenceAndDeterminesItsOneStrictPhysicalSurfaceGravity
+import C30RSeatEndsEveryActualDegenerateComponentOfOneBareOriginalCompleteEndRosterCarriesItsOwnNormalizedTemporalSaturationAndBothPhysicalFieldsOnOneAndTheSameCorotatingFootholdR4
+import C30RSeatEndsTheLiteralFourTerminalModelsOfOneCountedPhysicalExteriorAsReadInTheActualClockAndTheTrueZeroEventsGivenToItsGlobalTimeR2
+import C30RSeatEndsTheActualTwoMixedTerminalPacketsPayTheSameOriginalEinsteinMaxwellFieldsAndExactClockWitnessesNeededForOneGlobalStationaryTimeWithoutReselectingTheirAngularModelsR3
+namespace EMClassification.C30RSeatEnds
+open Set Filter Function Topology ClassificationInput Tod4 Tod3.RestHarmonic WedgeEdge
+open scoped Topology Manifold ContDiff
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+variable {M S:Type*}[TopologicalSpace M][ChartedSpace SpaceTimeModel M][TopologicalSpace S][ChartedSpace SpaceModel S]
+ [IsManifold STModel ∞ M][IsManifold CutModel ∞ S][T2Space M][SecondCountableTopology M][MeasurableSpace M][BorelSpace M]
+
+theorem each_original_degree_counted_end_produces_one_stationary_rim_complete_with_its_actual_genuine_end_fields_the_same_clock_and_every_true_zero_event_without_any_other_choice
+ {H:ClassificationInput (M:=M) (S:=S)}{τ:ℝ}(adm:RestActualOriginalPhysicalEndReceipt H τ)
+ (R:OriginalC30RSignedDegreeSection H)
+ [ChartedSpace RealAnglePlane (edgeOf R.sectionSet)][IsManifold 𝓘(ℝ,RealAnglePlane) ∞ (edgeOf R.sectionSet)]
+ (P:ℝ→edgeOf R.sectionSet→edgeOf R.sectionSet)(k:edgeOf R.sectionSet→Bool×(M×SpaceTimeModel))
+ (U:Set (edgeOf R.sectionSet))(b:U→H.originalPhysicalSeparatedDoubleSurface)
+ (B:(m:H.originalPhysicalSeparatedDoubleSurface)→H.ActualDoubleAxisMark m.val)
+ (uo:IsOpen U)(du:doubleEdgeOf R⊆U)(ui:∀s y,P s y∈U↔y∈U)
+ (dyn:NativeMixedLabelDynamics R P k U b)
+ (act:∀u:U,∀s,∀z:U,z.val=P s u.val→b z=H.originalDoubleKillingLabel s (b u))
+ (c:edgeComponents R.sectionSet)[CompactSpace ↥c.val][Nonempty ↥c.val][T2Space ↥c.val]
+ (D₀ D:PhysicalReferenceForOneOriginalMark R c)(owned:OriginalConcreteSourceOfItsMarkedComponent R P U b B c D)
+ (periods:∃p>0,∀y∈c.val,P p y=y)
+ (ord:∀y:edgeOf R.sectionSet,y∉doubleEdgeOf R→witnessedPhysicalAngularReader (fun z:edgeOf R.sectionSet=>z.val.point) y)
+ (missing:(¬∃up:Bool,∀p∈c.val,p.val.point∈(if up then H.Hplus else H.Hminus))→¬c.val⊆U→
+   OriginalOwnedFutureMeasuredPartialEndModel R c P k U b B D₀ ∧ C30RTod5ActualMeasuredPartialMiddleTag R c U b)
+ (e:OpenPartialHomeomorph (OrbitSpace H.flow H.outside) (ℝ×↥c.val))(a:ℝ)(ap:0<a)(ad:a<D.a)
+ (et:e.target=Ioi (-Real.log a)×ˢ(univ:Set ↥c.val))
+ (closed:∀s> -Real.log a,IsClosed (e.symm '' (Ici s×ˢ(univ:Set ↥c.val))))
+ (er:∀s> -Real.log a,∀y:↥c.val,∃r:↥(Ioo (0:ℝ) D.a),r.val=Real.exp (-s)∧e.symm (s,y)=D.b (r,y))
+ (kind:ActualNormalizedOrdinaryBranchWithGenuineCompleteExtremeModelAndClock R P c D e ∨
+  ((¬∃up:Bool,∀y∈c.val,y.val.point∈(if up then H.Hplus else H.Hminus)) ∧ D=D₀))
+ {Idx:Type*}(C:ActualGraphNativeLogClockCollars (OrbitSpace H.flow H.outside) Idx)(i:Idx)
+ (room:(C.room i:Set (OrbitSpace H.flow H.outside))=e.source)(dep:C.depth i=(fun q=>(e q).1))
+ (x:SpaceModel)(xR:H.R<‖x‖) :
+ ∃ W:C30RTod5OneActualNormalizedInnerRimClock adm (Y:=↥c.val) C i,∃write:ℝ→↥c.val→M,
+   OriginalCountedTerminalFieldsReadOnThisGlobalClocksActualLocalTimeAndZeroSection R P c D e W.time.t write ∧
+   ∀s>W.cut,∀y,∃hp:write s y∈H.outside,W.chart.symm (s,y)=H.actualOrbitProjection ⟨write s y,hp⟩ ∧ W.time.t (write s y)=0:=by
+ classical
+ rcases kind with plain|⟨no,unchanged⟩
+ · obtain ⟨up,sg,T,Tp,pt,ch,κ,u,V,N,nn,model,native,base,recut,rooms,extreme⟩:=plain
+   let J:=fun (r:ℝ)(w:ℝ×↥c.val)=>(if up then H else H.horizonTimeReverse).actualExpBase (V w,r • N w)
+   by_cases hκ:κ=0
+   · obtain ⟨W,_,write,phys,event⟩:=
+       the_one_stationary_extreme_terminal_packet_retains_its_same_positive_solenoidal_density_corotating_material_family_and_the_all_order_fields_for_its_actual_glued_time_and_zero_section adm R c D up e ch J (extreme hκ) model.2.1 C i room dep
+     exact ⟨W,write,Or.inl ⟨up,sg,T,Tp,pt,ch,κ,u,V,N,model,base,Or.inl ⟨hκ,phys⟩⟩,event⟩
+   · have κp:0<κ:=lt_of_le_of_ne nn (Ne.symm hκ)
+     let L:SpaceTimeModel≃L[ℝ]C30RTod5GaussianChartModel:=ContinuousLinearEquiv.ofFinrankEq (by simp [SpaceTimeModel,C30RTod5GaussianChartModel,Module.finrank_prod])
+     obtain ⟨W,_,phys,event⟩:=
+       the_clock_zero_rim_of_this_single_genuine_positive_gaussian_writer_carries_its_own_sharp_metric_and_faraday_model_and_its_exact_physical_time_at_every_real_material_time adm C i R c up T κ Tp κp D ch u V N model L e a ap ad room dep et closed er base rooms
+     exact ⟨W,_,Or.inl ⟨up,sg,T,Tp,pt,ch,κ,u,V,N,model,base,Or.inr ⟨κp,phys⟩⟩,fun s hs y=>by
+        obtain ⟨hp,hq,h0,_⟩:=event s hs y
+        exact ⟨hp,hq,h0⟩⟩
+ · have keep:=owned
+   rcases owned with ⟨up,sg,_⟩|⟨all,reg⟩|⟨hit,miss,old⟩
+   · exact (no ⟨up,sg⟩).elim
+   · let φ:↥c.val→H.originalPhysicalSeparatedDoubleSurface:=fun y=>b ⟨y.val,all y.property⟩
+     obtain ⟨emb,kc,kn,eq⟩:=the_actual_zero_time_reference_of_a_wholly_attained_counted_component_uses_exactly_the_original_measured_angular_action_at_every_real_time R dyn ui act c all B D reg
+     obtain ⟨T,Tp,pt⟩:=periods
+     have fix:∀y,D.P.eval T y=y:=fun y=>Subtype.ext ((eq T y).trans (pt y.val y.property))
+     have pc:Continuous (fun z:ℝ×↥c.val=>D.P.eval z.1 z.2):=by
+       have c':Continuous (fun z:ℝ×↥c.val=>P z.1 z.2.val):=dyn.motion.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+       exact (c'.congr (fun z=>(eq z.1 z.2).symm)).subtype_mk (fun z=>(D.P.eval z.1 z.2).property)
+     obtain ⟨W,h,w,phys,_,event⟩:=
+       the_fully_attained_physical_end_of_the_original_counted_cut_supplies_its_exact_rim_packet_together_with_its_same_all_order_rindler_field_model_and_exact_zero_events adm C i R x xR c φ emb kc kn B D reg T Tp fix pc e room dep a ap ad et closed er
+     exact ⟨W,_,Or.inr ⟨no,k,U,b,B,uo,du,dyn,keep,Or.inl ⟨all,emb,reg,phys⟩⟩,event⟩
+   · have incomplete:¬c.val⊆U:=by
+       rintro v
+       obtain ⟨z,hz,uz⟩:=miss
+       exact uz (v hz)
+     obtain ⟨partialModel,tag⟩:=missing no incomplete
+     have same:OriginalOwnedFutureMeasuredPartialEndModel R c P k U b B D:=unchanged.symm ▸ partialModel
+     obtain ⟨W,G,phys,_,event⟩:=
+       the_partly_missing_physical_end_of_the_original_counted_cut_supplies_its_exact_rim_packet_together_with_both_genuine_sides_of_its_same_all_order_rindler_model_and_exact_zero_events adm R c P k U b B D same tag ord C i e room dep a ap ad et closed er
+     exact ⟨W,_,Or.inr ⟨no,k,U,b,B,uo,du,dyn,keep,Or.inr ⟨hit,miss,phys⟩⟩,event⟩
+end
+end EMClassification.C30RSeatEnds
+#print axioms EMClassification.C30RSeatEnds.each_original_degree_counted_end_produces_one_stationary_rim_complete_with_its_actual_genuine_end_fields_the_same_clock_and_every_true_zero_event_without_any_other_choice

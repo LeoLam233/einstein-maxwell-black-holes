@@ -1,6 +1,6 @@
 # Lean 4 proof of the exterior classification
 
-[Paper II](../exterior-classification.pdf) · [Proof guide](PAPER.md) · [Equation index](EQUATIONS.md) · [Declaration index](DECLARATIONS.md) · [Complete source](exterior-classification-lean.tar.gz) · [Checksums](../SHA256SUMS)
+[Paper II](../exterior-classification.pdf) · [Proof guide](PAPER.md) · [Equation index](EQUATIONS.md) · [Declaration index](DECLARATIONS.md) · [Source tree](src/) · [Download](https://github.com/LeoLam233/einstein-maxwell-black-holes/releases/download/exterior-classification-lean-v1.0.0/exterior-classification-lean.tar.gz) · [Checksums](../SHA256SUMS)
 
 ## Reading the proof
 
@@ -8,35 +8,45 @@ Theorem 1.2 takes the stationary spacetime, Maxwell field, selected end and spac
 
 | Question | Lean source |
 | --- | --- |
-| What do the Einstein–Maxwell equations and the geometric hypotheses mean here? | [Coordinate equations](preview/proof/EINSTEIN_MAXWELL.lean#L50) · [Geometric data](preview/verification/checks/RawCut.lean#L98) |
-| How does (iii) enter? | [Compact remainder](preview/verification/checks/Readback.lean#L21) · [Equivalence with representation of the cut ends](preview/proof/C30REndDirections.lean#L480) |
-| What is classified? | [Statement of the conclusion](preview/proof/CLASSIFICATION_TARGET_G_R2.lean#L216) · [Theorem 1.2](preview/proof/C30RPaperClassification.lean#L34) |
-| Where are the charges and the cases in Corollary 1.3? | [Discriminant](preview/verification/checks/Consequences.lean#L13) · [Different counts at fixed mass](preview/verification/checks/Endpoint.lean#L21) · [One-center coordinates](PAPER.md#corollary-13) |
-| Which estimates use one common section? | [End estimates](preview/proof/C30RPaperEndEstimates.lean#L21) · [Common geometric data](preview/verification/checks/Joint.lean#L531) |
-| Can the input include repeated end charts? | [Reduction](preview/verification/checks/Reduction.lean#L210) · [The result from the original geometric data](preview/verification/checks/Readback.lean#L203) |
+| What do the Einstein–Maxwell equations and the geometric hypotheses mean here? | [Coordinate equations](src/Main/EINSTEIN_MAXWELL.lean#L50) · [Geometric data](verification/checks/RawCut.lean#L98) |
+| How does (iii) enter? | [Compact remainder](verification/checks/Readback.lean#L21) · [Equivalence with representation of the cut ends](src/Main/C30REndDirections.lean#L480) |
+| What is classified? | [Statement of the conclusion](src/Main/CLASSIFICATION_TARGET_G_R2.lean#L216) · [Theorem 1.2](src/Main/C30RPaperClassification.lean#L34) |
+| Where are the charges and the cases in Corollary 1.3? | [Discriminant](verification/checks/Consequences.lean#L13) · [Different counts at fixed mass](verification/checks/Endpoint.lean#L21) · [One-center coordinates](PAPER.md#corollary-13) |
+| Which estimates use one common section? | [End estimates](src/Main/C30RPaperEndEstimates.lean#L21) · [Common geometric data](verification/checks/Joint.lean#L531) |
+| Can the input include repeated end charts? | [Reduction](verification/checks/Reduction.lean#L210) · [The result from the original geometric data](verification/checks/Readback.lean#L203) |
 
 The [proof guide](PAPER.md) covers the 27 numbered statements and the intervening arguments. It distinguishes consequences of the classification from statements outside its hypotheses, including the empty-boundary remark and the ambient extensions. The [equation index](EQUATIONS.md) follows all 85 numbered displays.
 
-The complete archive contains 12,264 project modules and 15 supplementary modules. The [browsable files](preview/) are exact copies. Some long filenames are shortened in `preview/sections/`. The archive retains every original Lean path and import. Its `verification/paper-index.tsv` maps the 321 selected declarations to both locations.
+## Source layout
+
+The [source tree](src/) contains the 12,264 proof modules. The [15 supplementary modules](verification/checks/) include the applications to the original geometric hypotheses. The [index table](verification/paper-index.tsv) links 321 declarations to their source lines.
+
+The files in `src/` have short paths for portable checkouts. Each folder’s `modules.tsv` pairs the Lean import name with the tracked filename. To locate an import, run the following from `02-exterior-classification/lean/`.
+
+```bash
+python3 verification/prepare.py --find C30RPaperClassification
+```
 
 ## Local verification
 
-Use a native Linux filesystem with long filename support, Lean 4.34.1, Git, Python 3.11 or newer, Bash, GNU time and the standard C build tools. The first run downloads the nine locked dependencies and the Mathlib cache. Start in `02-exterior-classification/` with a fresh extraction and an unused output directory.
+Use Linux or WSL on a native Linux filesystem with Lean 4.34.1, Git, Python 3.11 or newer, Bash, GNU time and the standard C build tools. Start in `02-exterior-classification/` of a clean checkout or in the extracted release directory. Choose an unused output directory for the records.
 
 ```bash
 sha256sum --strict --check SHA256SUMS
-tar -xzf lean/exterior-classification-lean.tar.gz
-cd exterior-classification-lean
+cd lean
 sha256sum --strict --check --status SHA256SUMS
-cmp paper/exterior-classification.tex ../exterior-classification.tex
-python3 verification/paper_index.py --preview ../lean/preview
+python3 verification/prepare.py
+python3 verification/inputs.py
+python3 verification/paper_index.py
 python3 verification/fetch-locked.py
 lake --no-cache exe cache get
 python3 verification/inputs.py --externals
 bash verification/full-check.sh ../classification-run
 ```
 
-The full check starts with no project objects. It builds the [joint import](preview/proof/C30RPublishedAndActualSectionEndAcceptance.lean), runs the stock `leanchecker --fresh --verbose`, checks the supplementary modules and traces the transitive axiom dependencies. It restores the pinned Lean4Lean source locally and runs full, strict and extended replays. The final step compares the index with the new declaration records.
+The [preparation step](verification/prepare.py) creates local hard links in `proof/` under the names used by Lean. Each link and its file in `src/` share the same contents. The [input check](verification/inputs.py) verifies the links, module list, file digests and Lake configuration. If switching revisions replaces a linked file, move the old `proof/` directory aside and repeat the preparation step.
+
+The full check starts with no project objects. It builds the [joint import](src/Main/C30RPublishedAndActualSectionEndAcceptance.lean), runs the stock `leanchecker --fresh --verbose`, checks the supplementary modules and traces the transitive axiom dependencies. It restores the pinned Lean4Lean source locally and runs full, strict and extended replays. The final step compares the index with the new declaration records.
 
 ## Reading the results
 
@@ -63,8 +73,8 @@ The output is under `../classification-run/records/`.
 | `obligations/body-only-paths.tsv` | Proof-body paths for the supplementary applications |
 | `paper-index.log` | Comparison of the published index with the replay and graph records |
 
-[GitHub Actions](https://github.com/LeoLam233/einstein-maxwell-black-holes/actions/workflows/c30r.yml) runs the same checks with the project build split into four batches. The [workflow](../../.github/workflows/c30r.yml) also checks the published PDF. Completed runs retain `verified-records` and `paper-records` for 14 days.
+[GitHub Actions](https://github.com/LeoLam233/einstein-maxwell-black-holes/actions/workflows/c30r.yml) runs the same checks with the project build split into four batches. The [workflow](https://github.com/LeoLam233/einstein-maxwell-black-holes/blob/main/.github/workflows/c30r.yml) also checks the published PDF. Completed runs retain `verified-records` and `paper-records` for 14 days.
 
 ## Licenses
 
-The original Lean code in `proof/` and `verification/` is licensed under the [MIT License](LICENSE-MIT), including the copies in `preview/`. Paper II and its TeX source are licensed under [CC BY 4.0](../LICENSE-PAPER). The bundled [Lean4Lean checkout](https://github.com/digama0/lean4lean/tree/0048ed71e784ecb5344de3c056cc415e8564f016) retains its Apache 2.0 license in `verification/checker/LICENSE`. The dependencies retain their own licenses.
+The original Lean code in [src/](src/) and [verification/](verification/) is licensed under the [MIT License](LICENSE-MIT). Paper II and its TeX source are licensed under [CC BY 4.0](../LICENSE-PAPER). The bundled [Lean4Lean checkout](https://github.com/digama0/lean4lean/tree/0048ed71e784ecb5344de3c056cc415e8564f016) retains its Apache 2.0 license in `verification/checker/LICENSE`. The dependencies retain their own licenses.

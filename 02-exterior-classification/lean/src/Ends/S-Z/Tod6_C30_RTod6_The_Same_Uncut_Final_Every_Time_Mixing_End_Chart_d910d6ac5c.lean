@@ -1,0 +1,5 @@
+import C30RTod6TheSameUncutFinalSectionHasItsNativeMeanCurvatureInTheActualPhysicalSharpMetricBeforeEveryTimeMixingEndChart
+
+/-! Native replay of the identical canonical producer under the one historical project-qualified import. Both previous mappings read exactly the same source 2fd759d97d6ed198280eac17ec2b73466f2fae97a8a3decf7cb06f02151782f7 and object 70dc6aa358eebf758e969f7496d82f34ba103ce246a2015d96bc6a1a2bf1b662. No new mathematical declaration is made here. -/
+
+#print axioms EMClassification.Tod4.c30rTod6_the_same_uncut_horizontal_section_has_ordinary_zero_geometric_trace_in_the_actual_stationary_sharp_metric_before_any_rank_or_material_change

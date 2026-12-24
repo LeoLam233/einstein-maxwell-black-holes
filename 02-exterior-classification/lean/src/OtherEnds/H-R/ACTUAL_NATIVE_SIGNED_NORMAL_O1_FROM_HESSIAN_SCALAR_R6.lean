@@ -1,0 +1,79 @@
+import TOD6_OTHER_END_ACTUAL_NATIVE_JOINT_NORMAL_PRICE_INPUTS_R2
+import TOD6_OTHER_END_ACTUAL_NATIVE_NORMAL_PRICE_ALL_THREE_TERMS_SCALAR_R6
+import TOD6_OTHER_END_ACTUAL_CONORMAL_LENGTH_C1_SAME_SQUARE_R2
+open Set Filter Function
+open scoped Topology Manifold Matrix ContDiff BigOperators
+namespace EMClassification
+noncomputable section
+variable {M S : Type*} [TopologicalSpace M] [ChartedSpace SpaceTimeModel M]
+  [TopologicalSpace S] [ChartedSpace SpaceModel S]
+  [IsManifold STModel ∞ M] [IsManifold CutModel ∞ S]
+
+/-- All ordinary derivatives of a single true signed sheet that are
+used in the area argument are tangent to that sheet. Its normalized
+conormal's derivative has the AF decay from the same physical
+covariant Hessian, and the bound holds on either one-sided jet. -/
+theorem OriginalKIDEndContext.other_end_actual_native_cut_unit_normal_derivative_from_true_signed_hessian
+    (Q : OriginalKIDEndContext (M:=M) (S:=S)) :
+    ∃ R ≥ max Q.R 1, ∃ C > 0, ∀ x : SpaceModel, R < ‖x‖ →
+      ∀ (f : SpaceModel → ℝ) (n : ℝ) (w : SpaceModel),
+      let I := fun y => (Q.endMetric y)⁻¹
+      let h := Q.endMetric
+      let v := otherEndWrittenUnitConormal I f
+      let s := otherEndWrittenConormalLength I f
+      ContDiffAt ℝ 2 f x → fderiv ℝ f x ≠ 0 → |n| = s x →
+      (∀ u, fderiv ℝ f x u = 0 →
+        fderiv ℝ (fderiv ℝ f) x w u -
+          fderiv ℝ f x (normCutIntrinsicGamma h x w u) =
+            endMatrixPair (Q.endSecond x) w u * n) →
+      ‖fderiv ℝ v x w‖ ≤ C * ‖x‖^(-1-Q.selectedEnd.exponent) * ‖w‖ := by
+  obtain ⟨R,hR,C,hC,hData⟩ := Q.other_end_actual_same_original_cut_joint_normal_price_inputs
+  refine ⟨R,hR,36000*C,by positivity,?_⟩
+  intro x hx f n w I h v s hf hD hn hTG
+  let weight := ‖x‖^(-1-Q.selectedEnd.exponent)
+  obtain ⟨hDet,hFloor,hSym,hSlots⟩ := hData x hx
+  have hOpen : IsOpen {z : SpaceModel | R < ‖z‖} :=
+    isOpen_lt continuous_const continuous_norm
+  have hNear : ∀ᶠ y in 𝓝 x, R < ‖y‖ := hOpen.mem_nhds hx
+  have hfD : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (m:=1) (by decide)
+  have hNe : ∀ᶠ y in 𝓝 x, fderiv ℝ f y ≠ 0 :=
+    hfD.continuousAt (isOpen_compl_singleton.mem_nhds hD)
+  have hCanon : ∀ᶠ y in 𝓝 x, 0 < s y ∧ endMatrixPair (h y) (v y) (v y) = 1 ∧
+      ∀ u, fderiv ℝ f y u = s y * endMatrixPair (h y) u (v y) := by
+    filter_upwards [hNear,hNe] with y hy hn
+    obtain ⟨hY,hyF,_,_⟩ := hData y hy
+    exact other_end_actual_raised_conormal_unit_same_metric
+      (h y) I f y hY rfl (fun z hz => (show (0:ℝ) < (1/2)*‖z‖^2 by positivity).trans_le (hyF z)) hn
+  have hP : 0 < s x := hCanon.self_of_nhds.1
+  have hQ : 0 < ∑ i : Ix3, fderiv ℝ f x (endUnitAxis i) *
+      ∑ j : Ix3, I x i j * fderiv ℝ f x (endUnitAxis j) := by
+    change 0 < otherEndWrittenConormalLength I f x at hP
+    rw [other_end_actual_conormal_length_same_three_slots] at hP
+    exact Real.sqrt_pos.mp hP
+  have hvC := other_end_actual_written_unit_conormal_C1_same_normal I f x
+    (fun i j => ((hSlots i j).2.1).of_le (by simp)) hf hQ
+  have hsC := other_end_actual_conormal_length_C1_same_square I f x
+    (fun i j => ((hSlots i j).2.1).of_le (by simp)) hf hQ
+  have hUnit := hCanon.mono (fun _ hy => hy.2.1)
+  have hRow (u : SpaceModel) : ∀ᶠ y in 𝓝 x,
+      fderiv ℝ f y u = s y * endMatrixPair (h y) (v y) u := by
+    filter_upwards [hCanon,hNear] with y hy hY
+    rw [hy.2.2 u,(hData y hY).2.2.1 u (v y)]
+  have hTan (u : SpaceModel) (hu : endMatrixPair (h x) (v x) u = 0) :
+      fderiv ℝ (fderiv ℝ f) x w u -
+        fderiv ℝ f x (normCutIntrinsicGamma h x w u) =
+          endMatrixPair (Q.endSecond x) w u*n := by
+    apply hTG u
+    rw [(hRow u).self_of_nhds,hu,mul_zero]
+  have hW : 0 ≤ C*weight := mul_nonneg hC.le (Real.rpow_nonneg (norm_nonneg _) _)
+  have hPrice := other_end_actual_native_unit_normal_price_from_same_three_cut_terms h Q.endSecond
+    v s f x w n (C*weight) (C*weight) hW hW (fun i j => (hSlots i j).1.of_le (by simp))
+    (hvC.differentiableAt (by simp)) (hsC.differentiableAt (by simp)) hf hCanon.self_of_nhds.1 hn
+    (fun i j => (hSlots i j).2.2.1) (fun i j => (hSlots i j).2.2.2.1)
+    (fun i j => (hSlots i j).2.2.2.2.1) (fun i j => (hSlots i j).2.2.2.2.2)
+    hFloor hSym hUnit hRow hTan
+  exact hPrice.trans_eq (by dsimp [weight]; ring)
+
+end
+end EMClassification
+#print axioms EMClassification.OriginalKIDEndContext.other_end_actual_native_cut_unit_normal_derivative_from_true_signed_hessian
