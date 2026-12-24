@@ -1,4 +1,4 @@
-name: C30R verification stage
+name: Paper II verification stage
 description: Verify frozen inputs and exchange same-run Lean checkpoints
 inputs:
   stage:

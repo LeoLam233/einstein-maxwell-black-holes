@@ -7,7 +7,7 @@ base="$PWD/_ci"
 work="$base/run"
 rec="$work/records"
 tables="$work/tables"
-project="$base/C30R-Revised"
+project="$base/exterior-classification-lean"
 target=C30RPublishedAndActualSectionEndAcceptance
 export PATH="$base/lean-4.34.1-linux/bin:$PATH"
 export LEAN_PATH='' LEAN_SRC_PATH='' LAKE_ARTIFACT_CACHE='' LEAN_NUM_THREADS=4
@@ -62,7 +62,7 @@ prepare() {
     lake --no-cache --no-ansi build "${goals[@]}"
     python3 verification/inputs.py --externals
     test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
-    pack deps lean-4.34.1-linux C30R-Revised/.lake/packages
+    pack deps lean-4.34.1-linux exterior-classification-lean/.lake/packages
 }
 
 start_build() {
@@ -97,7 +97,7 @@ batch() {
         python3 verification/inputs.py --objects
         echo 'build exit 0' >> "$rec/run.log"
     fi
-    pack "build-$n" C30R-Revised/.lake/build run/records
+    pack "build-$n" exterior-classification-lean/.lake/build run/records
 }
 
 kernel() {
@@ -156,6 +156,7 @@ report() {
     python3 verification/reconcile.py "$rec" | tee "$rec/reconciliation.log"
     python3 verification/census.py "$rec" | tee "$rec/independent/census-coverage.log"
     python3 verification/certificate.py "$rec"
+    python3 verification/paper_index.py --records "$rec" | tee "$rec/paper-index.log"
     (
         cd "$rec"
         test ! -e SHA256SUMS

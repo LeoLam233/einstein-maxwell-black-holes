@@ -5,15 +5,13 @@ export PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
 paper="$PWD/02-exterior-classification"
 (cd "$paper" && sha256sum --strict --check SHA256SUMS)
 mkdir -p _ci
-test ! -e _ci/C30R-Revised
-tar -C _ci -xzf "$paper/lean/C30R-Revised-source.tar.gz"
-cd _ci/C30R-Revised
+test ! -e _ci/exterior-classification-lean
+tar -C _ci -xzf "$paper/lean/exterior-classification-lean.tar.gz"
+cd _ci/exterior-classification-lean
 sha256sum --strict --check --status SHA256SUMS
 cmp "$paper/exterior-classification.tex" paper/exterior-classification.tex
-preview="$paper/lean/preview"
-while IFS= read -r -d '' file; do
-    cmp "$file" "${file#"$preview/"}"
-done < <(find "$preview" -type f -print0)
-test "$(find "$preview" -type f | wc -l)" -eq 8
+cmp "$paper/LICENSE-PAPER" paper/LICENSE-PAPER
+cmp "$paper/lean/LICENSE-MIT" LICENSE-MIT
 python3 verification/inputs.py
-echo 'PASS frozen inputs, Paper II source and all eight browsable Lean files'
+python3 verification/paper_index.py --preview "$paper/lean/preview"
+echo 'PASS proof inputs, manuscript, license files and browsable Lean sources'

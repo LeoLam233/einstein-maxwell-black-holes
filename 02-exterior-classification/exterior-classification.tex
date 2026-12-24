@@ -6094,9 +6094,24 @@ on finitely many charts. Compactness and passage of the H\"older
 inequality to the limit give the bounded $C^{2,\nu}$ inverse.
 
 \clearpage
+\section*{Formalization}
+The \href{https://github.com/LeoLam233/einstein-maxwell-black-holes/tree/main/02-exterior-classification/lean}{Lean~4 development}
+proves Theorem~\ref{thm:classification} in both directions and the end estimates of
+\sect{sec:horizontal-section}. For Corollary~\ref{cor:charges} it verifies the
+discriminant cases and constructs configurations of equal mass with
+different numbers of centers. For $k=1$ and $\mathfrak d=J=0$, Lean
+gives $a=0$ and $q^2=M^2$. In the electric frame, $\rho=r-M$ puts this
+exterior in the one-center form of~\eqref{eq:MP}. The
+\href{https://github.com/LeoLam233/einstein-maxwell-black-holes/blob/main/02-exterior-classification/lean/PAPER.md}{proof guide}
+lists the results by section, including the local steps verified in
+Sections~\ref{sec:counting} and~\ref{sec:representative}.
+
 \section*{Disclosure}
 OpenAI's GPT-6.3~Astra generated the mathematical content and exposition
 of this paper.
+\par\noindent
+{\small\textcopyright~2026 Dehao Lin.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 
 \phantomsection
 \addcontentsline{toc}{section}{References}

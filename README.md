@@ -1,36 +1,41 @@
-# Uniqueness and classification of smooth stationary Einstein–Maxwell black holes
+# Stationary Einstein–Maxwell black holes
 
-**Dehao Lin** · School of Physics, Sun Yat-sen University · [ORCID 0009-0001-4551-8490](https://orcid.org/0009-0001-4551-8490)
+**[Dehao Lin](https://orcid.org/0009-0001-4551-8490)** · School of Physics, Sun Yat-sen University
 
-These two self-contained preprints study four-dimensional, asymptotically flat black hole exteriors. Both assume that the Maxwell field shares the stationary symmetry. Neither assumes analyticity or axial symmetry.
+Which smooth, four-dimensional, asymptotically flat black hole exteriors admit a stationary symmetry preserving the Maxwell field? These two papers study this question without assuming analyticity or axial symmetry.
 
-| Paper | Manuscript | Pages | LaTeX |
+| Paper | Manuscript | Pages | Source |
 | --- | --- | ---: | --- |
-| I | [Uniqueness of Smooth Stationary Einstein–Maxwell Black Holes with a Connected Bifurcate Horizon](01-exterior-uniqueness/exterior-uniqueness.pdf) | 20 | [.tex](01-exterior-uniqueness/exterior-uniqueness.tex) |
-| II | [Classification of Smooth Stationary Einstein–Maxwell Black Holes in Four Dimensions](02-exterior-classification/exterior-classification.pdf) | 76 | [.tex](02-exterior-classification/exterior-classification.tex) |
+| I | [Uniqueness of Smooth Stationary Einstein–Maxwell Black Holes with a Connected Bifurcate Horizon](01-exterior-uniqueness/exterior-uniqueness.pdf) | 20 | [TeX](01-exterior-uniqueness/exterior-uniqueness.tex) |
+| II | [Classification of Smooth Stationary Einstein–Maxwell Black Holes in Four Dimensions](02-exterior-classification/exterior-classification.pdf) | 76 | [TeX](02-exterior-classification/exterior-classification.tex) |
 
-## Scope
+## How the papers fit together
 
-**I. Exterior uniqueness.** Theorem 1.1 treats a connected bifurcation sphere and a maximal Cauchy hypersurface. Under the hypotheses in Section 1, it identifies the full exterior and the Maxwell field with those of a subextremal Kerr–Newman black hole, allowing both electric and magnetic charge.
+**Paper I** gives a self-contained proof of exterior uniqueness with a connected bifurcation sphere and a maximal Cauchy hypersurface. Under the hypotheses of [Theorem 1.1](01-exterior-uniqueness/exterior-uniqueness.tex#L160), the entire exterior is subextremal Kerr–Newman. A second Maxwell field turns mass into a limiting electric flux, and an area comparison at the sphere yields rigidity.
 
-**II. Exterior classification.** Theorem 1.2 classifies the domain of outer communications of a sufficiently distant timelike tail of a chosen end. Under the hypotheses in Section 1, a single inner end of the stationary orbit space gives a Kerr–Newman exterior, including the extremal case. Several inner ends give a Majumdar–Papapetrou exterior up to a common electromagnetic duality rotation. Section 18 explains how the number of inner ends can differ from the number of connected components of the future horizon.
+**Paper II** derives the inner boundary geometry from the causal structure. It allows degenerate horizons and assumes neither a bifurcation sphere nor a maximal slice. Under the [hypotheses of Section 1](02-exterior-classification/exterior-classification.tex#L129-L168), the exterior is the domain in two-way communication with a distant timelike tail of the chosen end. The classification depends on the number of inner ends of its stationary orbit space.
 
-## Lean verification for Paper II
+| Inner ends | [Theorem 1.2](02-exterior-classification/exterior-classification.tex#L205-L228) |
+| --- | --- |
+| One | Kerr–Newman, including the extremal case |
+| Two or more | Majumdar–Papapetrou with positive masses at distinct centers and one common electromagnetic duality angle |
 
-[Download the frozen Lean source](02-exterior-classification/lean/C30R-Revised-source.tar.gz) · [Browse the proof entry points](02-exterior-classification/lean/) · [SHA-256 checksums](02-exterior-classification/SHA256SUMS) · [Manual verification runs](https://github.com/LeoLam233/einstein-maxwell-black-holes/actions/workflows/c30r.yml)
+With several inner ends, the flux at infinity controls only the sum of the periods of a closed two-form. A spinor argument on a horizontally maximal section forces each period to vanish. [Section 18](02-exterior-classification/exterior-classification.tex#L5645) explains how the number of inner ends can differ from the number of components of the future horizon.
 
-The formalization covers Theorem 1.2 in both directions and Corollary 1.3. The [equivalence for hypothesis (iii)](02-exterior-classification/lean/preview/proof/C30REndDirections.lean#L480) relates the ends of the original cut to compactness off the specified open tails. The [classification theorem](02-exterior-classification/lean/preview/proof/C30RPaperClassification.lean#L34) uses that equivalence in the forward statement and both converse realizations.
+## Lean 4 formalization of Paper II
 
-## Relation between the papers
+[Proof guide](02-exterior-classification/lean/PAPER.md) · [Equation index](02-exterior-classification/lean/EQUATIONS.md) · [Lean declarations](02-exterior-classification/lean/DECLARATIONS.md) · [Source archive](02-exterior-classification/lean/exterior-classification-lean.tar.gz) · [Verification](02-exterior-classification/lean/README.md#local-verification)
 
-Paper I gives a shorter proof of uniqueness by exploiting the geometry of the bifurcation sphere and the given maximal hypersurface. An auxiliary Maxwell field turns the mass into a limiting electric flux. An area comparison at the sphere and a weighted Bochner identity on the limiting hypersurface yield rigidity.
+The [classification theorem](02-exterior-classification/lean/preview/proof/C30RPaperClassification.lean#L34) proves both the forward direction and realization of every model. A [second theorem](02-exterior-classification/lean/preview/proof/C30RPaperEndEstimates.lean#L21) gives the end estimates of Section 13. The [charge calculation](02-exterior-classification/lean/PAPER.md#corollary-13) separates the cases of Corollary 1.3 and gives different center counts at fixed mass.
 
-Paper II assumes neither a bifurcation surface nor a maximal slice. It derives the horizon geometry from the causal boundary and allows degenerate horizons and multiple inner ends. With several inner ends, the flux at infinity controls only the sum of the periods of a closed two-form. The proof encodes these periods in the curvature of a horizontal distribution and uses a spinorial argument to show that each period vanishes.
+The [section guide](02-exterior-classification/lean/PAPER.md#further-results) distinguishes the local results verified in Sections 18–19 from the global constructions in the manuscript.
 
-## Related work
+## Related papers
 
-[Stability of subextremal Kerr–Newman black holes](https://github.com/LeoLam233/kerr-newman-stability) studies physical modes, linear stability and nonlinear exterior stability under perturbations of strictly subextremal Kerr–Newman solutions.
+[Stability of subextremal Kerr–Newman black holes](https://github.com/LeoLam233/kerr-newman-stability) studies physical modes, linear stability and nonlinear exterior stability under perturbations of strictly subextremal solutions.
 
-## Generative AI use
+## Authorship and licenses
 
 OpenAI’s GPT-6.3 Astra generated the mathematical content and exposition of both papers.
+
+Paper II and its TeX source are licensed under [CC BY 4.0](02-exterior-classification/LICENSE-PAPER). The original Lean code for Paper II is available under the [MIT License](02-exterior-classification/lean/LICENSE-MIT). The [verification guide](02-exterior-classification/lean/README.md#licenses) identifies the independent checker and its license.

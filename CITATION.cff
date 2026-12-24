@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "The two preprints are listed individually under references."
+title: "Stationary Einstein–Maxwell black holes"
+authors:
+  - family-names: Lin
+    given-names: Dehao
+    affiliation: "School of Physics, Sun Yat-sen University"
+    orcid: "https://orcid.org/0009-0001-4551-8490"
+repository-code: "https://github.com/LeoLam233/einstein-maxwell-black-holes"
+references:
+  - type: unpublished
+    title: "Uniqueness of Smooth Stationary Einstein–Maxwell Black Holes with a Connected Bifurcate Horizon"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    url: "https://github.com/LeoLam233/einstein-maxwell-black-holes/blob/main/01-exterior-uniqueness/exterior-uniqueness.pdf"
+  - type: unpublished
+    title: "Classification of Smooth Stationary Einstein–Maxwell Black Holes in Four Dimensions"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    url: "https://github.com/LeoLam233/einstein-maxwell-black-holes/blob/main/02-exterior-classification/exterior-classification.pdf"

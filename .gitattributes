@@ -2,5 +2,8 @@
 /02-exterior-classification/*.tex text eol=lf
 /02-exterior-classification/SHA256SUMS text eol=lf
 /02-exterior-classification/lean/*.tar.gz binary
-/02-exterior-classification/lean/**/*.lean text eol=lf
+# Preserve source bytes, including mixed line endings in the upstream project.
+/02-exterior-classification/lean/preview/**/*.lean -text
 /.github/** text eol=lf
+/02-exterior-classification/LICENSE-PAPER text eol=lf
+/02-exterior-classification/lean/LICENSE-MIT text eol=lf
