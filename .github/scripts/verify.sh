@@ -45,6 +45,24 @@ restore() {
     )
 }
 
+check_control_imports() {
+    # KernelControls runs in the paper's Lake environment. Lean4Lean.Replay
+    # imports these Batteries modules even when the paper never imports them.
+    local probe="$base/control-imports"
+    lake --no-cache --no-ansi build +Batteries.Data.List.Basic:olean \
+        +Batteries.Data.UnionFind.Basic:olean +Batteries.Tactic.OpenPrivate:olean
+    bash verification/restore-checker.sh "$probe"
+    bash verification/external-build.sh "$probe" "$rec/independent" || {
+        tail -n 60 "$rec/independent/external-build.log" >&2
+        return 1
+    }
+    # Elaborate the control driver before building the project. Its actual
+    # acceptance and rejection tests still run on the full root in official().
+    LEAN_PATH="$probe/.lake/build/lib/lean" \
+        lake --no-cache env lean verification/KernelControls.lean
+    echo 'PASS KernelControls imports in the project environment'
+}
+
 prepare() {
     local file=lean-4.34.1-linux.tar.zst
     local digest=47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
@@ -71,6 +89,7 @@ prepare() {
     local -a goals=()
     for module in "${modules[@]}"; do goals+=("+$module:olean"); done
     lake --no-cache --no-ansi build "${goals[@]}"
+    check_control_imports
     python3 verification/inputs.py --externals
     test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
     pack deps _ci/lean-4.34.1-linux "$project_dir/.lake/packages"
@@ -139,7 +158,10 @@ official() {
     python3 -u verification/duplicate-origins.py "$rec" | tee "$rec/duplicate-origins/summary.log"
     bash verification/restore-checker.sh "$work/lean4lean" | tee "$rec/independent/offline-source.log"
     bash verification/external-build.sh "$work/lean4lean" "$rec/independent"
-    bash verification/kernel-controls.sh "$rec" "$work/lean4lean" | tee "$rec/controls/check.log"
+    bash verification/kernel-controls.sh "$rec" "$work/lean4lean" | tee "$rec/controls/check.log" || {
+        tail -n 60 "$rec/controls/kernel-controls.log" >&2
+        return 1
+    }
     bash verification/external-strict-build.sh "$work/lean4lean" "$work/l4strict" "$rec/independent"
     pack evidence-official run/records run/checks run/lean4lean run/l4strict
 }
